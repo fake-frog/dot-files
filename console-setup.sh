@@ -48,21 +48,21 @@ cat > /etc/profile.d/console-palette.sh <<'EOF'
 case "$(tty)" in
   /dev/tty[0-9]*)
     printf '\033]P0000000'   # 0 
-    printf '\033]P8a433c4'   # 8 
-    printf '\033]P1874474'   # 1 
-    printf '\033]P9888888'   # 9 
-    printf '\033]P2999999'   # 2 
-    printf '\033]PAaaaaaa'   # A 
-    printf '\033]P39543aa'   # 3 // comments and ... 
-    printf '\033]PB999999'   # B 
-    printf '\033]P4aa3391'   # 4 
-    printf '\033]PCdd33bb'   # C 
-    printf '\033]P5664466'   # 5 // mini buffer and search
-    printf '\033]PD774477'   # D 
-    printf '\033]P6641686'   # 6 //
-    printf '\033]PE999999'   # E 
-    printf '\033]P7aaaaaa'   # 7 
-    printf '\033]PFbb99ba'   # F 
+    printf '\033]P8f666aa'   # 8 
+    printf '\033]P1dababa'   # 1 
+    printf '\033]P9dababa'   # 9 
+    printf '\033]P2dababa'   # 2 
+    printf '\033]PA53997b'   # A 
+    printf '\033]P353997b'   # 3 // comments and ... 
+    printf '\033]PBdababa'   # B 
+    printf '\033]P4dababa'   # 4 
+    printf '\033]PCf666aa'   # C 
+    printf '\033]P5dababa'   # 5 // mini buffer and search
+    printf '\033]PDdababa'   # D 
+    printf '\033]P653997b'   # 6 //
+    printf '\033]PEdababa'   # E 
+    printf '\033]P7dababa'   # 7 
+    printf '\033]PFdababa'   # F 
     printf '\033\014'         # repaint
     ;;
 esac
