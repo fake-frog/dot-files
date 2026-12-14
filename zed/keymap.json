@@ -1,0 +1,64 @@
+// ~/.config/zed/keymap.json
+// Overrides on top of "base_keymap": "Emacs" (set that in settings.json)
+[
+  {
+    "context": "",
+    "bindings": {
+      "ctrl-;" : null
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-z": "terminal_panel::ToggleFocus",
+      "ctrl-u": "editor::Undo",
+      "ctrl-r": "editor::Redo", // replaces isearch-backward
+      "ctrl-y": "editor::Paste",
+      "ctrl-d": "editor::Backspace",
+      "alt-;" : "editor::SelectNext",
+      "alt-n": "editor::MoveToEndOfParagraph",
+      "alt-p": "editor::MoveToStartOfParagraph",
+      "alt-f": "editor::MoveToNextSubwordEnd",
+      "alt-b": "editor::MoveToPreviousSubwordStart",
+      "alt-d": "editor::DeleteToNextSubwordEnd",
+      "alt-w": ["action::Sequence", ["editor::Copy", "editor::Cancel"]],
+      "ctrl-w": ["action::Sequence", ["editor::Cut", "editor::Cancel"]],
+      "ctrl-k" : ["action::Sequence", ["editor::Cut", "editor::Cancel"]],
+      "alt-i": "workspace::NewFile"
+    }
+  },
+  {
+    // keep the region growing after C-SPC
+    "context": "Editor && selection_mode",
+    "bindings": {
+      "alt-n": "editor::SelectToEndOfParagraph",
+      "alt-p": "editor::SelectToStartOfParagraph",
+      "alt-f": "editor::SelectToNextSubwordEnd",
+      "alt-b": "editor::SelectToPreviousSubwordStart",
+      "ctrl-d" : ["action::Sequence", ["editor::Backspace", "editor::Cancel"]],
+    }
+  },
+  {
+     // with several cursors, C-g drops the selected text but keeps every cursor
+     // (plain editor::Cancel collapses everything down to one cursor)
+     "context": "Editor && multiple_selections",
+     "bindings": {
+       "ctrl-g": "editor::MoveRight"
+     }
+   },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-x": "command_palette::Toggle",
+      "ctrl-x 1": "pane::JoinAll",
+      "ctrl-x 0": "pane::JoinIntoNext"
+    }
+  },
+  {
+    // C-z inside the terminal: un-maximize, hand focus back to the editor.
+    // Shadows shell job suspend (use the `suspend` builtin or `kill -STOP` if needed).
+    "context": "Terminal",
+    "bindings": {
+    }
+  }
+]
