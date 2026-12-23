@@ -59,6 +59,43 @@
     // Shadows shell job suspend (use the `suspend` builtin or `kill -STOP` if needed).
     "context": "Terminal",
     "bindings": {
+      "ctrl-z": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-p": [
+        "terminal::SendKeystroke",
+        "up"
+      ]
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "up": [
+        "terminal::SendKeystroke",
+        "up"
+      ]
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-n": [
+        "terminal::SendKeystroke",
+        "down"
+      ]
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "down": [
+        "terminal::SendKeystroke",
+        "down"
+      ]
     }
   }
 ]
